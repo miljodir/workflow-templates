@@ -68,7 +68,7 @@ jobs:
             exit 2
           fi
       - name: Get changed files
-        uses: Ana06/get-changed-files@25f79e676e7ea1868813e21465014798211fad8c # v2.3.0
+        uses: Ana06/get-changed-files@v2.3.0
         id: raw-files
         with:
           format: "json"
@@ -197,7 +197,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref }}
 
       - name: Auto documentation for ${{ matrix.directory }} reusable workflow
-        uses: tj-actions/auto-doc@b10ceedffd794ec29a8fa8700529f40c1b64a951 # v3
+        uses: tj-actions/auto-doc@v3
         if: ${{ github.event_name == 'pull_request' && github.event.action != 'closed' && inputs.type == 'actions' }}
         continue-on-error: true
         with:

@@ -12,32 +12,27 @@ workflows:
         - 'actions/download-artifact@v8'
         - 'actions/github-script@v9'
         - 'actions/upload-artifact@v7'
-        - 'ana06/get-changed-files@25f79e676e7ea1868813e21465014798211fad8c'
-        - 'tj-actions/auto-doc@b10ceedffd794ec29a8fa8700529f40c1b64a951'
+        - 'ana06/get-changed-files@v2.3.0'
+        - 'tj-actions/auto-doc@v3'
     '.github/workflows/self-tagging.yaml': []
     '.github/workflows/statuscheck-actions-tag.yaml': []
     '.github/workflows/statuscheck-terraform-module-tag.yaml': []
     '.github/workflows/terraform-test-checks.yaml':
-        - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e'
-        - 'opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4'
+        - 'actions/checkout@v7'
+        - 'hashicorp/setup-terraform@v4'
+        - 'opentofu/setup-opentofu@v2'
     '.github/workflows/terraform-test.yaml':
-        - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e'
-        - 'opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4'
+        - 'actions/checkout@v7'
+        - 'hashicorp/setup-terraform@v4'
+        - 'opentofu/setup-opentofu@v2'
     '.github/workflows/update-apim-api.yaml':
         - 'actions/checkout@v7'
-        - 'azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906'
+        - 'azure/login@v3'
     '.github/workflows/update-wiki.yaml':
         - 'actions/checkout@v7'
         - 'actions/download-artifact@v8'
         - 'actions/github-script@v9'
 dependencies:
-    'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1':
-        ref: 'v7.0.1'
-        commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
-        owner_id: 44036562
-        repo_id: 197814629
     'actions/checkout@v7':
         ref: 'v7'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -58,28 +53,28 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'ana06/get-changed-files@25f79e676e7ea1868813e21465014798211fad8c':
+    'ana06/get-changed-files@v2.3.0':
         ref: 'v2.3.0'
         commit: 'sha1-25f79e676e7ea1868813e21465014798211fad8c'
         owner_id: 16052290
         repo_id: 368992295
-    'azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906':
-        ref: 'v3.1.0'
-        commit: 'sha1-a641126d1b8aa4d1fa005f4f92df94a3a4c4c906'
+    'azure/login@v3':
+        ref: 'v3'
+        commit: 'sha1-dd104cccd42cbd608de2c6d3d0c5822097a29b4e'
         owner_id: 6844498
         repo_id: 210798615
-    'hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e':
-        ref: 'v4.0.1'
+    'hashicorp/setup-terraform@v4':
+        ref: 'v4'
         commit: 'sha1-dfe3c3f87815947d99a8997f908cb6525fc44e9e'
         owner_id: 761456
         repo_id: 258271226
-    'opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4':
-        ref: 'v2.0.2'
+    'opentofu/setup-opentofu@v2':
+        ref: 'v2'
         commit: 'sha1-a1320f892987e89d278cc92dc5adc984fb93aca4'
         owner_id: 142061836
         repo_id: 696284666
-    'tj-actions/auto-doc@b10ceedffd794ec29a8fa8700529f40c1b64a951':
-        ref: 'v3.6.0'
+    'tj-actions/auto-doc@v3':
+        ref: 'v3'
         commit: 'sha1-b10ceedffd794ec29a8fa8700529f40c1b64a951'
         owner_id: 67116787
         repo_id: 286065192
