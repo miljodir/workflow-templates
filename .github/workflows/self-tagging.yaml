@@ -28,7 +28,7 @@ permissions: {}
 jobs:
   pr:
     if: github.event_name != 'repository_dispatch'
-    uses: ./.github/workflows/generate-release-metadata.yaml
+    uses: $/.github/workflows/generate-release-metadata.yaml
     permissions:
       pull-requests: write
       contents: write
@@ -46,6 +46,6 @@ jobs:
     permissions:
       contents: write
     if: github.event_name == 'repository_dispatch'
-    uses: ./.github/workflows/create-release.yaml
+    uses: $/.github/workflows/create-release.yaml
     with:
       payload: ${{ toJson(github.event.client_payload) }}

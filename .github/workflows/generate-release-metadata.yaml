@@ -195,6 +195,7 @@ jobs:
         if: ${{ github.event_name == 'pull_request' && github.event.action != 'closed' && inputs.type == 'actions' }}
         with:
           ref: ${{ github.event.pull_request.head.ref }}
+          persist-credentials: false
 
       - name: Auto documentation for ${{ matrix.directory }} reusable workflow
         uses: tj-actions/auto-doc@v3
@@ -265,14 +266,18 @@ jobs:
           To use this module in your Terraform, use the below source value.
 
           ```hcl
-          module "${{ matrix.directory }}" {
-            source = "git@github.com:${{ github.repository }}//${{ inputs.rootFolder }}/${{ matrix.directory }}?ref=${{ matrix.directory }}/${{ steps.new-version.outputs.result }}"
+          module "${MATRIX_DIRECTORY}" {
+            source = "git@github.com:${{ github.repository }}//${INPUTS_ROOTFOLDER}/${MATRIX_DIRECTORY}?ref=${MATRIX_DIRECTORY}/${STEPS_NEW_VERSION_OUTPUTS_RESULT}"
 
             # also any inputs for the module (see below)
           }
           ```
 
           EOF
+        env:
+          MATRIX_DIRECTORY: ${{ matrix.directory }}
+          INPUTS_ROOTFOLDER: ${{ inputs.rootFolder }}
+          STEPS_NEW_VERSION_OUTPUTS_RESULT: ${{ steps.new-version.outputs.result }}
 
       - name: Document example 'source' line
         if: ${{ env.RENDER_WIKI_DOCS == 'true' && inputs.rootFolder == '/' }}
@@ -283,13 +288,15 @@ jobs:
 
           ```hcl
           module "main" {
-            source = "git@github.com:${{ github.repository }}?ref=${{ steps.new-version.outputs.result }}"
+            source = "git@github.com:${{ github.repository }}?ref=${STEPS_NEW_VERSION_OUTPUTS_RESULT}"
 
             # also any inputs for the module (see below)
           }
           ```
 
           EOF
+        env:
+          STEPS_NEW_VERSION_OUTPUTS_RESULT: ${{ steps.new-version.outputs.result }}
 
       - name: Install terraform docs
         if: ${{ env.RENDER_WIKI_DOCS == 'true' }}
