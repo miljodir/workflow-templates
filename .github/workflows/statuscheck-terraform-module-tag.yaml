@@ -8,8 +8,8 @@ on:
 
 jobs:
   pr:
-    if: ${{ true }}   # GitHub's documented fix for running outside the source
-    uses: ./.github/workflows/generate-release-metadata.yaml
+    if: true   # GitHub's documented fix for running outside the source
+    uses: $/.github/workflows/generate-release-metadata.yaml
     permissions:
       pull-requests: write
       contents: write
